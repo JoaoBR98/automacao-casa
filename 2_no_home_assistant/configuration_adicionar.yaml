@@ -1,0 +1,12 @@
+# Cole estas linhas no fim do configuration.yaml do Home Assistant.
+# Se ja existir um bloco 'homeassistant:', acrescente so a linha 'packages:' dentro dele.
+
+homeassistant:
+  packages: !include_dir_named packages
+
+kincony_bridge: !include kincony.yaml
+
+# PLANO B (so se a integracao KinCony Bridge nao carregar):
+# apague a linha 'kincony_bridge:' acima e use esta no lugar. As luzes funcionam
+# pelo aplicativo, sem os eventos das teclas.
+# modbus: !include modbus.yaml

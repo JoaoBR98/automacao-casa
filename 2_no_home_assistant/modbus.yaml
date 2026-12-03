@@ -1,0 +1,218 @@
+# modbus.yaml - iluminacao pelas KinCony (controladora 1 = E16v3, controladora 4 = E8v3)
+# Chamado pelo configuration.yaml com a linha:   modbus: !include modbus.yaml
+#
+# ANTES DE USAR, troque 3 coisas:
+#  1) 'port': o caminho do seu adaptador USB-RS485
+#     (Configuracoes > Sistema > Hardware > Todo o hardware, procure por ttyUSB e copie o /dev/serial/by-id/...)
+#  2) 'slave: 11' = ID Modbus da controladora 1 (16 canais)
+#  3) 'slave: 14' = ID Modbus da controladora 4 (8 canais)
+#     Os IDs reais saem do 'scan' do kincony_teste.py. Se forem outros, troque todos de uma vez
+#     (localizar e substituir 'slave: 11' e 'slave: 14').
+#
+# address = canal - 1  (canal 1 = address 0)
+
+- name: kincony
+  type: serial
+  port: /dev/serial/by-id/COLE_AQUI_O_CAMINHO_DO_ADAPTADOR
+  baudrate: 38400
+  bytesize: 8
+  method: rtu
+  parity: N
+  stopbits: 1
+  timeout: 1
+  message_wait_milliseconds: 50
+  lights:
+
+    # ===== Controladora 1 (E16v3, 16 canais) =====
+    # 1.1 | circuito 1a | 2 dicróicas + spot do nicho + fitas do móvel
+    - name: "Hall - Entrada"
+      unique_id: kincony_1_01
+      slave: 11
+      address: 0
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.2 | circuito 1b | Perfil pendente sobre o sofá (300 cm)
+    - name: "Sala - Pendente sofá"
+      unique_id: kincony_1_02
+      slave: 11
+      address: 1
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.3 | circuito 1c | 2 dicróicas + arandela + fitas do painel da TV
+    - name: "Sala - Painel TV"
+      unique_id: kincony_1_03
+      slave: 11
+      address: 2
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.4 | circuito 1d | Pendente linear sobre a mesa
+    - name: "Jantar - Pendente"
+      unique_id: kincony_1_04
+      slave: 11
+      address: 3
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.5 | circuito 1e | 8 dicróicas do teto
+    - name: "Jantar - Dicróicas"
+      unique_id: kincony_1_05
+      slave: 11
+      address: 4
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.6 | circuito 1f | Fitas do móvel/buffet + spot do nicho
+    - name: "Jantar - Móvel"
+      unique_id: kincony_1_06
+      slave: 11
+      address: 5
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.7 | circuito 1g | Perfil de LED no teto (300 cm)
+    - name: "Cozinha - Perfil teto"
+      unique_id: kincony_1_07
+      slave: 11
+      address: 6
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.8 | circuito 1h | Fitas do móvel da ilha
+    - name: "Cozinha - Ilha"
+      unique_id: kincony_1_08
+      slave: 11
+      address: 7
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.9 | circuito 1i | Fita sob o armário da bancada
+    - name: "Cozinha - Bancada"
+      unique_id: kincony_1_09
+      slave: 11
+      address: 8
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.10 | circuito 1j | Perfil de canto na janela (470 + 106 cm)
+    - name: "Sala - Perfil janela"
+      unique_id: kincony_1_10
+      slave: 11
+      address: 9
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.11 | circuito 4a | Perfil de canto da sacada (516,5 cm)
+    - name: "Sacada - Perfil"
+      unique_id: kincony_1_11
+      slave: 11
+      address: 10
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.12 | circuito 2a | 2 dicróicas + fita do espelho
+    - name: "Lavabo"
+      unique_id: kincony_1_12
+      slave: 11
+      address: 11
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.13 | circuito 3a | Perfil de LED no teto (200 cm)
+    - name: "Lavanderia - Teto"
+      unique_id: kincony_1_13
+      slave: 11
+      address: 12
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 1.14 | circuito 3b | Fita do móvel da bancada
+    - name: "Lavanderia - Bancada"
+      unique_id: kincony_1_14
+      slave: 11
+      address: 13
+      write_type: coil
+      scan_interval: 2
+      verify:
+
+    # ===== Controladora 4 (E8v3, 8 canais) =====
+    # 4.1 | circuito 5a | Perfil de LED no teto (200 cm) + fitas do móvel
+    - name: "Suíte - Perfil teto"
+      unique_id: kincony_4_01
+      slave: 14
+      address: 0
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 4.2 | circuito 5b | Perfil de canto na janela (264,5 cm)
+    - name: "Suíte - Cortineiro"
+      unique_id: kincony_4_02
+      slave: 14
+      address: 1
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 4.3 | circuito 5c | Fita da cabeceira + fitas do móvel
+    - name: "Suíte - Cabeceira"
+      unique_id: kincony_4_03
+      slave: 14
+      address: 2
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 4.4 | circuito 5e | Arandela da cabeceira, lado da janela
+    - name: "Suíte - Arandela janela"
+      unique_id: kincony_4_04
+      slave: 14
+      address: 3
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 4.5 | circuito 5f | Arandela da cabeceira, lado dos armários
+    - name: "Suíte - Arandela armários"
+      unique_id: kincony_4_05
+      slave: 14
+      address: 4
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 4.6 | circuito 6a | Perfil de LED no teto (120 cm)
+    - name: "Banho suíte - Teto"
+      unique_id: kincony_4_06
+      slave: 14
+      address: 5
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 4.7 | circuito 6b | Dicróica do box + fita do nicho
+    - name: "Banho suíte - Box"
+      unique_id: kincony_4_07
+      slave: 14
+      address: 6
+      write_type: coil
+      scan_interval: 2
+      verify:
+    # 4.8 | circuito 6c | Fitas do espelho/bancada
+    - name: "Banho suíte - Espelho"
+      unique_id: kincony_4_08
+      slave: 14
+      address: 7
+      write_type: coil
+      scan_interval: 2
+      verify:
+
+  # 1.15 (circuito 5d, armarios da suite) fica FORA do Home Assistant por enquanto:
+  # ele esta no contato NC, entao tem energia sempre que o rele esta desligado.
+
+  switches:
+    # 1.16 | contator geral KG, bobina pelo COM e NC do rele 16
+    # LIGADO aqui = rele energizado = KG aberto = CASA INTEIRA SEM ENERGIA (menos a automacao)
+    - name: "Desliga geral"
+      unique_id: kincony_1_16_kg
+      slave: 11
+      address: 15
+      write_type: coil
+      scan_interval: 5
+      verify:

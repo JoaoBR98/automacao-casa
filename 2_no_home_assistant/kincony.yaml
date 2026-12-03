@@ -1,0 +1,61 @@
+# kincony.yaml - integracao KinCony Bridge (leitura rapida das teclas + reles)
+# Chamado pelo configuration.yaml com a linha:   kincony_bridge: !include kincony.yaml
+#
+# TROQUE NO DIA:
+#  1) port   = caminho do adaptador USB-RS485
+#              (Configuracoes > Sistema > Hardware > Todo o hardware, procure por tty)
+#  2) slave  = ID Modbus de cada placa (sai do comando 'scan' do kincony_teste.py)
+#  3) inputs = como a placa entrega as entradas (sai do comando 'entradas' do kincony_teste.py,
+#              que imprime este bloco pronto para colar)
+
+port: /dev/serial/by-id/COLE_AQUI_O_CAMINHO_DO_ADAPTADOR
+baudrate: 38400
+pause_ms: 10          # silencio entre mensagens; suba para 20 ou 30 se houver falhas
+long_press_ms: 800    # a partir de quanto tempo segurando vira toque longo
+double_press_ms: 400  # intervalo maximo entre dois toques para valer como duplo
+
+inputs:
+  enabled: true
+  function: 2
+  address: 0
+  layout: bits
+  invert: false
+
+controllers:
+  # ===== Controladora 1 (E16v3, 16 canais) =====
+  - number: 1
+    slave: 11
+    channels: 16
+    lights:
+      - {channel: 1, name: "Hall - Entrada"}              # 1.1 | 1a | 2 dicróicas + spot do nicho + fitas do móvel
+      - {channel: 2, name: "Sala - Pendente sofá"}        # 1.2 | 1b | Perfil pendente sobre o sofá (300 cm)
+      - {channel: 3, name: "Sala - Painel TV"}            # 1.3 | 1c | 2 dicróicas + arandela + fitas do painel da TV
+      - {channel: 4, name: "Jantar - Pendente"}           # 1.4 | 1d | Pendente linear sobre a mesa
+      - {channel: 5, name: "Jantar - Dicróicas"}          # 1.5 | 1e | 8 dicróicas do teto
+      - {channel: 6, name: "Jantar - Móvel"}              # 1.6 | 1f | Fitas do móvel/buffet + spot do nicho
+      - {channel: 7, name: "Cozinha - Perfil teto"}       # 1.7 | 1g | Perfil de LED no teto (300 cm)
+      - {channel: 8, name: "Cozinha - Ilha"}              # 1.8 | 1h | Fitas do móvel da ilha
+      - {channel: 9, name: "Cozinha - Bancada"}           # 1.9 | 1i | Fita sob o armário da bancada
+      - {channel: 10, name: "Sala - Perfil janela"}       # 1.10 | 1j | Perfil de canto na janela (470 + 106 cm)
+      - {channel: 11, name: "Sacada - Perfil"}            # 1.11 | 4a | Perfil de canto da sacada (516,5 cm)
+      - {channel: 12, name: "Lavabo"}                     # 1.12 | 2a | 2 dicróicas + fita do espelho
+      - {channel: 13, name: "Lavanderia - Teto"}          # 1.13 | 3a | Perfil de LED no teto (200 cm)
+      - {channel: 14, name: "Lavanderia - Bancada"}       # 1.14 | 3b | Fita do móvel da bancada
+    # 1.15 (5d, armarios da suite) fica no contato NC e fora do Home Assistant
+    switches:
+      # 1.16 = contator geral. LIGADA = rele energizado = CASA INTEIRA SEM ENERGIA (menos a automacao)
+      - {channel: 16, name: "Desliga geral", icon: "mdi:power-plug-off"}
+
+  # ===== Controladora 4 (E8v3, 8 canais) =====
+  - number: 4
+    slave: 14
+    channels: 8
+    lights:
+      - {channel: 1, name: "Suíte - Perfil teto"}         # 4.1 | 5a | Perfil de LED no teto (200 cm) + fitas do móvel
+      - {channel: 2, name: "Suíte - Cortineiro"}          # 4.2 | 5b | Perfil de canto na janela (264,5 cm)
+      - {channel: 3, name: "Suíte - Cabeceira"}           # 4.3 | 5c | Fita da cabeceira + fitas do móvel
+      - {channel: 4, name: "Suíte - Arandela janela"}     # 4.4 | 5e | Arandela da cabeceira, lado da janela
+      - {channel: 5, name: "Suíte - Arandela armários"}   # 4.5 | 5f | Arandela da cabeceira, lado dos armários
+      - {channel: 6, name: "Banho suíte - Teto"}          # 4.6 | 6a | Perfil de LED no teto (120 cm)
+      - {channel: 7, name: "Banho suíte - Box"}           # 4.7 | 6b | Dicróica do box + fita do nicho
+      - {channel: 8, name: "Banho suíte - Espelho"}       # 4.8 | 6c | Fitas do espelho/bancada

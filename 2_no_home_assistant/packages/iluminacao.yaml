@@ -1,0 +1,154 @@
+# packages/iluminacao.yaml - grupos, cenas e botoes prontos
+# Entra sozinho se o configuration.yaml tiver:
+#   homeassistant:
+#     packages: !include_dir_named packages
+
+light:
+  - platform: group
+    name: "Sala de estar (todas)"
+    unique_id: grupo_sala_estar
+    entities:
+      - light.sala_pendente_sofa
+      - light.sala_painel_tv
+      - light.sala_perfil_janela
+
+  - platform: group
+    name: "Sala de jantar (todas)"
+    unique_id: grupo_sala_jantar
+    entities:
+      - light.jantar_pendente
+      - light.jantar_dicroicas
+      - light.jantar_movel
+
+  - platform: group
+    name: "Cozinha (todas)"
+    unique_id: grupo_cozinha
+    entities:
+      - light.cozinha_perfil_teto
+      - light.cozinha_ilha
+      - light.cozinha_bancada
+
+  - platform: group
+    name: "Lavanderia (todas)"
+    unique_id: grupo_lavanderia
+    entities:
+      - light.lavanderia_teto
+      - light.lavanderia_bancada
+
+  - platform: group
+    name: "Suíte (todas)"
+    unique_id: grupo_suite
+    entities:
+      - light.suite_perfil_teto
+      - light.suite_cortineiro
+      - light.suite_cabeceira
+      - light.suite_arandela_janela
+      - light.suite_arandela_armarios
+
+  - platform: group
+    name: "Banho suíte (todas)"
+    unique_id: grupo_banho_suite
+    entities:
+      - light.banho_suite_teto
+      - light.banho_suite_box
+      - light.banho_suite_espelho
+
+  - platform: group
+    name: "Área social (todas)"
+    unique_id: grupo_area_social
+    entities:
+      - light.hall_entrada
+      - light.sala_pendente_sofa
+      - light.sala_painel_tv
+      - light.sala_perfil_janela
+      - light.jantar_pendente
+      - light.jantar_dicroicas
+      - light.jantar_movel
+      - light.cozinha_perfil_teto
+      - light.cozinha_ilha
+      - light.cozinha_bancada
+      - light.sacada_perfil
+
+  - platform: group
+    name: "Casa inteira"
+    unique_id: grupo_casa_inteira
+    entities:
+      - light.hall_entrada
+      - light.sala_pendente_sofa
+      - light.sala_painel_tv
+      - light.sala_perfil_janela
+      - light.jantar_pendente
+      - light.jantar_dicroicas
+      - light.jantar_movel
+      - light.cozinha_perfil_teto
+      - light.cozinha_ilha
+      - light.cozinha_bancada
+      - light.sacada_perfil
+      - light.lavabo
+      - light.lavanderia_teto
+      - light.lavanderia_bancada
+      - light.suite_perfil_teto
+      - light.suite_cortineiro
+      - light.suite_cabeceira
+      - light.suite_arandela_janela
+      - light.suite_arandela_armarios
+      - light.banho_suite_teto
+      - light.banho_suite_box
+      - light.banho_suite_espelho
+
+script:
+  apagar_tudo:
+    alias: "Apagar tudo"
+    icon: mdi:lightbulb-off
+    sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.casa_inteira
+
+  apagar_area_social:
+    alias: "Apagar área social"
+    icon: mdi:sofa
+    sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.area_social_todas
+
+  boa_noite:
+    alias: "Boa noite"
+    icon: mdi:weather-night
+    sequence:
+      - action: light.turn_off
+        target:
+          entity_id:
+            - light.area_social_todas
+            - light.lavabo
+            - light.lavanderia_todas
+            - light.banho_suite_todas
+            - light.suite_perfil_teto
+            - light.suite_cortineiro
+            - light.suite_cabeceira
+      - action: light.turn_on
+        target:
+          entity_id:
+            - light.suite_arandela_janela
+            - light.suite_arandela_armarios
+
+scene:
+  - name: "Jantar"
+    icon: mdi:silverware-fork-knife
+    entities:
+      light.jantar_pendente: "on"
+      light.jantar_movel: "on"
+      light.jantar_dicroicas: "off"
+      light.sala_pendente_sofa: "off"
+      light.sala_perfil_janela: "on"
+
+  - name: "TV"
+    icon: mdi:television
+    entities:
+      light.sala_painel_tv: "on"
+      light.sala_perfil_janela: "on"
+      light.sala_pendente_sofa: "off"
+      light.jantar_pendente: "off"
+      light.jantar_dicroicas: "off"
+      light.cozinha_perfil_teto: "off"

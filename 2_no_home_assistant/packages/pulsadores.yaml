@@ -1,0 +1,70 @@
+# packages/pulsadores.yaml - o que cada tecla faz
+#
+# Cada toque numa tecla chega ao Home Assistant como evento 'kincony_button' com:
+#   id   = controladora.canal da entrada onde a tecla esta ligada (ex.: "1.3")
+#   type = press (apertou, imediato) | long (segurou) | double (dois toques) | release (soltou)
+#
+# A automacao abaixo faz o basico: um toque alterna a luz do mesmo canal.
+# Para mudar o que uma tecla faz, troque a entidade na linha dela.
+# Para uma tecla nao fazer nada aqui (porque voce criou outra automacao para ela), apague a linha.
+
+automation:
+  - id: kincony_pulsadores_toque
+    alias: "Pulsadores: toque alterna a luz"
+    mode: parallel
+    max: 30
+    triggers:
+      - trigger: event
+        event_type: kincony_button
+        event_data:
+          type: press
+    variables:
+      mapa:
+        "1.1": light.hall_entrada                   # circuito 1a
+        "1.2": light.sala_pendente_sofa             # circuito 1b
+        "1.3": light.sala_painel_tv                 # circuito 1c
+        "1.4": light.jantar_pendente                # circuito 1d
+        "1.5": light.jantar_dicroicas               # circuito 1e
+        "1.6": light.jantar_movel                   # circuito 1f
+        "1.7": light.cozinha_perfil_teto            # circuito 1g
+        "1.8": light.cozinha_ilha                   # circuito 1h
+        "1.9": light.cozinha_bancada                # circuito 1i
+        "1.10": light.sala_perfil_janela            # circuito 1j
+        "1.11": light.sacada_perfil                 # circuito 4a
+        "1.12": light.lavabo                        # circuito 2a
+        "1.13": light.lavanderia_teto               # circuito 3a
+        "1.14": light.lavanderia_bancada            # circuito 3b
+        "4.1": light.suite_perfil_teto              # circuito 5a
+        "4.2": light.suite_cortineiro               # circuito 5b
+        "4.3": light.suite_cabeceira                # circuito 5c
+        "4.4": light.suite_arandela_janela          # circuito 5e
+        "4.5": light.suite_arandela_armarios        # circuito 5f
+        "4.6": light.banho_suite_teto               # circuito 6a
+        "4.7": light.banho_suite_box                # circuito 6b
+        "4.8": light.banho_suite_espelho            # circuito 6c
+      alvo: "{{ mapa.get(trigger.event.data.id, '') }}"
+    conditions:
+      - condition: template
+        value_template: "{{ alvo != '' }}"
+    actions:
+      - action: light.toggle
+        target:
+          entity_id: "{{ alvo }}"
+
+  # Exemplo pronto: segurar qualquer tecla da suite por 0,8 s apaga a suite inteira.
+  - id: kincony_suite_toque_longo
+    alias: "Pulsadores: toque longo na suíte apaga a suíte"
+    mode: single
+    triggers:
+      - trigger: event
+        event_type: kincony_button
+        event_data:
+          type: long
+          controller: 4
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.event.data.channel <= 5 }}"
+    actions:
+      - action: light.turn_off
+        target:
+          entity_id: light.suite_todas
